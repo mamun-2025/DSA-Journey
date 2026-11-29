@@ -39,3 +39,49 @@ Complexity Analysis
 """
 
 
+class Solution:
+   def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
+
+      rows = len(matrix)
+      cols = len(matrix[0])
+
+      left = 0
+      right = rows * cols - 1
+
+      while left <= right:
+         mid = (left + right) // 2
+
+         row = mid // cols
+         col = mid % cols
+
+         value = matrix[row][col]
+
+         if value == target:
+            return True
+
+         elif value < target:
+            left = mid + 1
+
+         else:
+            right = mid - 1
+
+      return False
+
+"""
+মনে রাখবে:
+- matrix[row][col] দিয়ে 2D Matrix-এর নির্দিষ্ট Value পাওয়া যায়।
+- প্রথম Index হলো Row, দ্বিতীয় Index হলো Column।
+- Python-এ Index 0 থেকে শুরু হয়, 1 থেকে নয়।
+
+Time: O(log(m x n))
+Space: O(1)
+
+Interview:
+Since every row is sorted and the first element of each row is greater than the last element of the previous row, 
+the entire matrix can be treated as a sorted one-dimensional array.
+I apply Binary Search using the range from 0 to m * n - 1.
+For each middle index, I convert it into a 2D position using row = mid // n and col = mid % n.
+Then I compare the corresponding matrix element with the target and adjust the search boundaries.
+This gives O(log(m * n)) time complexity and O(1) auxiliary space.
+
+"""
