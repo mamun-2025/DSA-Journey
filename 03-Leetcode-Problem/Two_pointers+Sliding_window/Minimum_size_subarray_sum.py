@@ -36,7 +36,9 @@ class Solution:
          return 0
 
       return min_length
-   
+
+# Time: O(n^2)
+# Space: O(1)
 
 
 """
@@ -69,4 +71,28 @@ class Solution:
       return min_length
 
    
+"""
 
+Sliding Window কেন O(n)?
+
+কারণ:
+- right কখনো পিছনে যায় না।
+- left কখনো পিছনে যায় না।
+- প্রতিটি Pointer সর্বোচ্চ n বার সামনে যায়।
+তাই মোট কাজ Linear Time।
+
+Time: O(n)
+Space: O(1)
+
+Interview:
+I will use the sliding window technique.
+I will maintain two pointers: left and right.
+I will expand the window by moving the right pointer
+and adding elements to the current sum.
+When the sum becomes greater than or equal to the target, 
+I will update the minimum length.
+Then I will shirnk the window by moving the left pointer.
+I will repeat this process to find the minimum length.
+This problem's is time complexity is O(n) and space complexity is O(1). 
+
+"""
