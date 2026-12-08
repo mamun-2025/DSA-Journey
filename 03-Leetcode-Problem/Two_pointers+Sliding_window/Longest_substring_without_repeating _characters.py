@@ -88,5 +88,13 @@ Space Complexity: O(min(n, character set size))
 
 কারণ Set-এ সর্বোচ্চ বর্তমান Window-এর Unique Characters থাকবে।
 
+Interview:
+I will use sliding window technique with a set.
+I will maintain two pointers: left and right.
+The right pointer expands the window by adding new characters.
+If a duplicate character if found, I will remove the left pointer
+and remove characters from the Set until the duplicate is removed.
+Then I will calculate the current window length and update the maximum length.
+Finally, I will return the maximum length.
 
 """
