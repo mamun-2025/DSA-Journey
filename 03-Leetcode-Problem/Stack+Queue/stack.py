@@ -56,10 +56,26 @@ Time Complexity: প্রতিটি Character সর্বোচ্চ এক
 Space Complexity: Worst case-এ সবগুলো Character Opening Bracket হতে পারে। তাই Stack-এ nটি Element থাকতে পারে। O(n)।
 """
 
+# Approach 02 — Stack + Dictionary
+class Solution:
+   def isValid(self, s: str) -> bool:
+      stack = []
+      mapping = {
+         ')': '(',
+         '}': '{',
+         ']': '['
+      }
 
+      for char in s:
+         if char in mapping:
+            if not stack or stack[-1] != mapping[char]:
+               return False
 
+            stack.pop()
+         else:
+            stack.append(char)
 
-
+      return not stack 
 
 
 
