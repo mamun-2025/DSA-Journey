@@ -76,11 +76,7 @@ class Solution:
             stack.append(char)
 
       return not stack 
-
-
-
-
-
+   
 
 # What is a stack?
 """
